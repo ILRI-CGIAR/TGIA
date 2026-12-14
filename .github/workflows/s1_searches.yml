@@ -1,0 +1,87 @@
+name: TGIA S1 searches — OpenAlex and PubMed
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/s1_searches.yml'
+      - 'user_input/s1_searches.json'
+permissions:
+  contents: read
+jobs:
+  openalex:
+    name: OpenAlex S1
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - name: Install unchanged harvester dependencies
+        shell: Rscript {0}
+        run: install.packages(c("httr2", "jsonlite"))
+      - name: Validate S1 input and source harvester
+        run: |
+          set -euo pipefail
+          jq -e '.schema == "tgia-s1-search-v1" and .search_id == "S1" and (.openalex.query | length > 10)' user_input/s1_searches.json
+          Rscript -e 'invisible(parse(file="scripts/updater/workflow_00c_openalex_ingestion.R"))'
+          test -n "${OPENALEX_API_KEY:-}${OPENALEX_API_TOKEN:-}" || { echo 'Missing OpenAlex repository secret'; exit 1; }
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_TOKEN: ${{ secrets.OPENALEX_API_TOKEN }}
+      - name: Run unchanged OpenAlex W00 harvester with S1 query
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_TOKEN: ${{ secrets.OPENALEX_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          QUERY="$(jq -r '.openalex.query' user_input/s1_searches.json)"
+          Rscript scripts/updater/workflow_00c_openalex_ingestion.R \
+            --query "$QUERY" --max-records all --output-dir outputs/openalex/s1
+      - name: Preserve full source outputs and search input
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgia-openalex-s1-${{ github.run_id }}
+          path: |
+            user_input/s1_searches.json
+            outputs/openalex/s1/
+          retention-days: 30
+          if-no-files-found: warn
+  pubmed:
+    name: PubMed via Europe PMC S1
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - name: Install unchanged harvester dependencies
+        shell: Rscript {0}
+        run: install.packages(c("httr2", "jsonlite"))
+      - name: Validate S1 input and source harvester
+        run: |
+          set -euo pipefail
+          jq -e '.schema == "tgia-s1-search-v1" and .search_id == "S1" and (.pubmed.query | length > 10)' user_input/s1_searches.json
+          Rscript -e 'invisible(parse(file="scripts/updater/workflow_00f_europe_pmc_source_ingestion.R"))'
+      - name: Run unchanged Europe PMC W00 harvester with S1 query
+        run: |
+          set -euo pipefail
+          QUERY="$(jq -r '.pubmed.query' user_input/s1_searches.json)"
+          Rscript scripts/updater/workflow_00f_europe_pmc_source_ingestion.R \
+            --query "$QUERY" --source-code MED --source-slug pubmed \
+            --source-collection PubMed --max-records all --output-dir outputs/pubmed/s1
+      - name: Preserve full source outputs and search input
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgia-pubmed-s1-${{ github.run_id }}
+          path: |
+            user_input/s1_searches.json
+            outputs/pubmed/s1/
+          retention-days: 30
+          if-no-files-found: warn
