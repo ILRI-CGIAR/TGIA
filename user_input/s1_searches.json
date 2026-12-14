@@ -1,0 +1,26 @@
+{
+  "schema": "tgia-s1-search-v1",
+  "source_document": "Database_search_strings_by_database.docx",
+  "search_id": "S1",
+  "scope": "Core climate adaptation guidance",
+  "date_limits": "none specified",
+  "openalex": {
+    "database": "OpenAlex",
+    "platform": "OpenAlex OQL API",
+    "search_fields": [
+      "title and abstract: climate/adaptation/resilience",
+      "title only: guidance document terms"
+    ],
+    "query": "get works where title-abstract has (climate AND (adaptation OR resilience)) AND title has (guide* OR framework* OR tool* OR manual* OR handbook* OR protocol* OR standard* OR checklist*)"
+  },
+  "pubmed": {
+    "database": "PubMed",
+    "platform": "Europe PMC REST API",
+    "source_code": "MED",
+    "search_fields": [
+      "title and abstract: climate/adaptation/resilience",
+      "title only: guidance document terms"
+    ],
+    "query": "SRC:MED AND TITLE_ABS:climate AND (TITLE_ABS:adaptation OR TITLE_ABS:resilience) AND (TITLE:guide* OR TITLE:framework* OR TITLE:tool* OR TITLE:manual* OR TITLE:handbook* OR TITLE:protocol* OR TITLE:standard* OR TITLE:checklist*)"
+  }
+}
