@@ -1,0 +1,434 @@
+{
+  "schema": "tgia-s1-subgroup-counts-v1",
+  "source_document": "Database_search_strings_by_database.docx",
+  "note": "Exact supplementary concepts from document tables for S2–S15 and W1–W8. Each group is ANDed with S1. Tokens within each listed concept are ORed. No date restriction.",
+  "groups": [
+    {
+      "id": "S2",
+      "label": "Scoping / framing",
+      "clauses": [
+        [
+          "scoping",
+          "framing",
+          "context",
+          "\"decision context\"",
+          "\"problem definition\"",
+          "\"system boundaries\"",
+          "\"stakeholder analysis\"",
+          "\"policy context\"",
+          "\"adaptation context\""
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Risk & vulnerability assessment",
+      "clauses": [
+        [
+          "\"risk assessment\"",
+          "vulnerab*",
+          "exposure",
+          "sensitivity",
+          "hazard*",
+          "\"adaptive capacity\"",
+          "\"impact assessment\"",
+          "scenario*",
+          "uncertainty",
+          "\"climate risk\"",
+          "DRR",
+          "\"disaster risk\""
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Planning & appraisal",
+      "clauses": [
+        [
+          "plan*",
+          "priorit*",
+          "apprais*",
+          "\"decision making\"",
+          "\"decision-making\"",
+          "robustness",
+          "\"cost-benefit\"",
+          "\"cost effectiveness\"",
+          "multicriteria",
+          "maladaptation"
+        ]
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Implementation",
+      "clauses": [
+        [
+          "implement*",
+          "mainstream*",
+          "governance",
+          "govern*",
+          "institution*",
+          "coordination",
+          "barrier*",
+          "enabling",
+          "resourc*",
+          "\"capacity building\"",
+          "financing",
+          "staffing",
+          "sequencing",
+          "phasing"
+        ]
+      ]
+    },
+    {
+      "id": "S6",
+      "label": "Monitoring, evaluation & learning",
+      "clauses": [
+        [
+          "monitor*",
+          "evaluat*",
+          "tracking",
+          "measur*",
+          "indicator*",
+          "metric*",
+          "MEL",
+          "learning",
+          "\"adaptive management\"",
+          "outcome*",
+          "baseline*",
+          "threshold*",
+          "counterfactual*"
+        ]
+      ]
+    },
+    {
+      "id": "S7",
+      "label": "Finance",
+      "clauses": [
+        [
+          "financ*",
+          "investment",
+          "budget*",
+          "\"financial mechanism\"",
+          "\"financial mechanisms\"",
+          "\"financial instrument\"",
+          "\"financial instruments\"",
+          "\"adaptation finance\""
+        ]
+      ]
+    },
+    {
+      "id": "S8",
+      "label": "Capacity building",
+      "clauses": [
+        [
+          "\"capacity building\"",
+          "capacity",
+          "training",
+          "skills",
+          "capability",
+          "\"institutional capacity\"",
+          "\"organizational capacity\"",
+          "\"adaptive capacity\""
+        ]
+      ]
+    },
+    {
+      "id": "S9",
+      "label": "Technology",
+      "clauses": [
+        [
+          "technolog*",
+          "\"technology transfer\"",
+          "innovation",
+          "infrastructure",
+          "software",
+          "model",
+          "models",
+          "modeling",
+          "modelling",
+          "\"decision support tool\"",
+          "\"decision support tools\"",
+          "diffusion",
+          "adoption",
+          "maintenance"
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "label": "Climate services & data",
+      "clauses": [
+        [
+          "service",
+          "data",
+          "\"climate service\"",
+          "\"climate services\"",
+          "\"climate information\"",
+          "software",
+          "model",
+          "models",
+          "\"decision support tool\"",
+          "\"decision support tools\""
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "label": "Co-production",
+      "clauses": [
+        [
+          "\"co-produced\"",
+          "\"co-develop\"",
+          "\"co-development\"",
+          "\"co-design\"",
+          "\"joint knowledge production\"",
+          "\"participatory action research\""
+        ]
+      ]
+    },
+    {
+      "id": "S12",
+      "label": "Governance & policy",
+      "clauses": [
+        [
+          "governance",
+          "institution*",
+          "policy",
+          "policies",
+          "legal",
+          "legislation",
+          "regulation*",
+          "regulatory",
+          "mandate*",
+          "coordination",
+          "accountability",
+          "mainstream*"
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "label": "Knowledge & participation",
+      "clauses": [
+        [
+          "knowledge",
+          "information",
+          "data",
+          "communication",
+          "participation",
+          "stakeholder*",
+          "\"Indigenous knowledge\"",
+          "\"local knowledge\"",
+          "legitimacy",
+          "leadership"
+        ]
+      ]
+    },
+    {
+      "id": "S14",
+      "label": "Process stage × sector",
+      "clauses": [
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ],
+        [
+          "water",
+          "agriculture",
+          "energy",
+          "health",
+          "urban",
+          "transport",
+          "finance",
+          "ecosystem"
+        ]
+      ]
+    },
+    {
+      "id": "S15",
+      "label": "Process stage × scale",
+      "clauses": [
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ],
+        [
+          "local",
+          "community",
+          "municipal",
+          "city",
+          "cities",
+          "subnational",
+          "provincial",
+          "state",
+          "national",
+          "regional"
+        ]
+      ]
+    },
+    {
+      "id": "W1",
+      "label": "Water",
+      "clauses": [
+        [
+          "water"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Agriculture & food",
+      "clauses": [
+        [
+          "agriculture",
+          "food",
+          "crop*",
+          "irrigation"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ],
+        [
+          "water"
+        ]
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Energy",
+      "clauses": [
+        [
+          "energy",
+          "power",
+          "electricity"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W4",
+      "label": "Health",
+      "clauses": [
+        [
+          "health"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W5",
+      "label": "Urban",
+      "clauses": [
+        [
+          "urban",
+          "city",
+          "cities",
+          "municipal"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W6",
+      "label": "Transport & infrastructure",
+      "clauses": [
+        [
+          "transport*",
+          "mobility",
+          "infrastructure"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W7",
+      "label": "Finance",
+      "clauses": [
+        [
+          "finance"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    },
+    {
+      "id": "W8",
+      "label": "Oceans, coasts & ecosystems",
+      "clauses": [
+        [
+          "ocean",
+          "marine",
+          "coast*",
+          "cryospher*",
+          "forest",
+          "ecosystem*",
+          "biodiversity"
+        ],
+        [
+          "assess*",
+          "plan*",
+          "implement*",
+          "monitor*",
+          "evaluat*",
+          "track*"
+        ]
+      ]
+    }
+  ]
+}
